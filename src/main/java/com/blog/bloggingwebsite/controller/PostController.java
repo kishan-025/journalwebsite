@@ -16,6 +16,10 @@ public class PostController {
     @Autowired
     PostRepo repo;
 
+    @GetMapping("/login")
+    public String loginPage() {
+        return "login";
+    }
 
     @GetMapping("/")
     public String viewHomePage(Model model){
@@ -38,7 +42,7 @@ public class PostController {
 
     @GetMapping("/edit/{id}")
     public String editPost(@PathVariable int id, Model model){
-        model.addAttribute("post", repo.findById(id));
+        model.addAttribute("post", repo.findById(id).orElse(new Post()));
         return "edit_post";
     }
 

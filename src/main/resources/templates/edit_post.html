@@ -9,6 +9,7 @@
     <h2 class="text-center mb-4">Edit Journal Post</h2>
 
     <form th:action="@{/update}" th:object="${post}" method="post" class="card p-4 shadow-sm">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
         <input type="hidden" th:field="*{id}" />
         <div class="mb-3">
             <label class="form-label">Title</label>
